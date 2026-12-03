@@ -4,11 +4,13 @@ import bcrypt from 'bcrypt';
 // ../../ moves up two directories to project root
 import User from '../../models/User.js';
 
-// Curly brackets import a specific named export
-import { signToken } from '../../utils/auth.js';
+import { signToken, authMiddleware } from '../../utils/auth.js';
 
 //Router () creates a modular Express router
 const router = express.Router();
+
+// Basic email format validation
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 //Register a new User
 
@@ -27,7 +29,7 @@ router.post('/register', async (req, res) => {
             username.trim().length > 0;
 
         const validEmail = typeof email === 'string' &&
-            email.trim().length > 0;
+            emailPattern.test(email.trim());
 
         //bcrypt only processes the first 72 bytes of a password
         // byteLength() measures bytes instead of characters
@@ -118,7 +120,7 @@ router.post('/login', async (req, res) => {
 
         // Validate the submitted credentials
         const validEmail = typeof email === 'string' &&
-            email.trim().length > 0;
+            emailPattern.test(email.trim());
 
         const validPassword = typeof password === 'string' &&
             password.length > 0 &&
@@ -168,10 +170,19 @@ router.post('/login', async (req, res) => {
         // Generate a JWT using our reusable authentication helper
         const token = signToken(user);
 
-                // Prepare the successful login response
+        // Select the user information needed by the frontend
+        // Never include the password or password hash
+        const userInfo = {
+            id: user._id,
+            username: user.username,
+            email: user.email
+        };
+
+        // Prepare the successful login response
         const responseData = {
             message: 'Login successful',
-            token: token
+            token: token,
+            user: userInfo
         };
 
         // 200 indicates a successful request
@@ -185,5 +196,43 @@ router.post('/login', async (req, res) => {
         });
     }
 });
+// Retrieve the currently authenticated user
+router.get('/me', authMiddleware, async (req, res) => {
 
+    try {
+
+        // Retrieve the user ID from the verified JWT
+        const userId = req.user.id;
+
+        // Find the user and exclude the password
+        const user = await User.findById(userId).select('-password');
+
+        // Reject the request if the user no longer exists
+        if (!user) {
+
+            return res.status(404).json({
+                error: 'User not found'
+            });
+        }
+
+        // Prepare the user information for the frontend
+        const userInfo = {
+            id: user._id,
+            username: user.username,
+            email: user.email
+        };
+
+        const responseData = {
+            user: userInfo
+        };
+
+        return res.status(200).json(responseData);
+
+    } catch (error) {
+
+        return res.status(500).json({
+            error: 'Failed to retrieve user'
+        });
+    }
+});
 export default router;
