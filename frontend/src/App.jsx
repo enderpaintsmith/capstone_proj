@@ -1,5 +1,6 @@
 import { Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
+import Login from './pages/Login';
 import ProtectedRoute from './components/ProtectedRoute';
 import './App.css';
 
@@ -15,14 +16,14 @@ function App() {
           <Route path="/artists" element={<h1>Artists</h1>} />
           <Route path="/industry" element={<h1>Industry</h1>} />
           <Route path="/culture" element={<h1>Culture</h1>} />
-          <Route path="/login" element={<h1>Sign In</h1>} />
+          <Route path="/login" element={<Login />} />
           <Route path="/register" element={<h1>Create Account</h1>} />
           {/* Only authenticated users can access the dashboard */}
           <Route
             path="/dashboard"
             element={
               <ProtectedRoute>
-                <h1>Artist Dashboard</h1>
+                <h1>Workspace</h1>
               </ProtectedRoute>
             }
           />
