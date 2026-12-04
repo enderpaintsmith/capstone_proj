@@ -1,0 +1,101 @@
+/* Global design variables and typography */
+:root {
+    --background: #ede9df;
+    --surface: #f7f4ec;
+    --text: #222222;
+    --muted: #55594b;
+    --accent: #9c382b;
+    --border: #222222;
+
+    --font-body: Georgia, 'Times New Roman', serif;
+    --font-heading: 'Arial Black', Arial, sans-serif;
+    --font-mono: 'Courier New', monospace;
+
+    font-family: var(--font-body);
+    color: var(--text);
+    background-color: var(--background);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Include padding and borders within an element's
+   specified width and height. */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Remove default browser spacing */
+body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+}
+
+/* Establish the main application container */
+#root {
+    max-width: 1200px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+/* Global heading typography */
+h1,
+h2,
+h3 {
+    font-family: var(--font-heading);
+    line-height: 1.15;
+}
+
+h1 {
+    /* clamp() defines a minimum, preferred,
+       and maximum responsive font size. */
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    letter-spacing: -0.04em;
+    margin: 0 0 24px;
+}
+
+h2 {
+    font-size: clamp(1.25rem, 3vw, 2rem);
+    margin: 0 0 16px;
+}
+
+p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin: 0 0 24px;
+}
+
+/* Global hyperlink styling */
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Inherit typography rather than using
+   the browser's default button font. */
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+/* Visible keyboard navigation indicator */
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 5px;
+}
+
+/* Responsive layout for smaller screens */
+@media (max-width: 600px) {
+    #root {
+        padding: 0 20px;
+    }
+}
