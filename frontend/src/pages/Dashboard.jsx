@@ -1,14 +1,15 @@
 import { useAuth } from '../context/AuthContext';
 import { useProjects } from '../hooks/useProjects';
 import ProjectCard from '../components/ProjectCard';
+import ProjectForm from '../components/ProjectForm';
 
 export default function Dashboard() {
 
     // Retrieve shared authentication state
     const { user } = useAuth();
 
-    // Retrieve independent project mgmt state
-    const { projects, loading, error } = useProjects();
+    // Retrieve independent project MGMT state
+    const { projects, loading, error, createProject } = useProjects();
 
     // Determine whether project retrieval completed successfully.
     const retrievalComplete = (!loading && !error);
@@ -37,6 +38,20 @@ export default function Dashboard() {
                 <p className="error-message" role="alert">
                     {error}
                 </p>
+            )}
+                {/* ENGINEERING DECISION:
+                Reuse the derived retrievalComplete boolean instead
+                of introducing unnecessary state.
+
+                Render ProjectForm only after successful retrieval
+                to prevent a potential race condition between
+                project retrieval and creation.
+
+                Pass createProject as a callback prop so the form
+                remains independent of API communication and
+                updates the same project state used by Dashboard. */}
+            {retrievalComplete && (
+                <ProjectForm onSubmit={createProject} />
             )}
 
             {/* Display feedback when the user has no projects */}
