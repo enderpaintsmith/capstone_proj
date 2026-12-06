@@ -74,9 +74,55 @@ export function useProjects() {
 
     }, [token]);
 
+    // Create a new project for the authenticated user.
+    const createProject = async (name, description) => {
+
+        // Prepare the request body separately for readability.
+        const projectData = {
+            name,
+            description
+        };
+
+        // Send an authenticated POST request to create
+        // a new project in the database.
+        const newProject = await apiRequest(
+            '/api/projects',
+            'POST',
+            projectData,
+            token
+        );
+
+        // Functional state update:
+        // React supplies the latest previous state to the updater function.
+        // This avoids relying on a potentially outdated state value.
+
+        // Immutability:
+        // The spread operator copies the existing array elements
+        // into a new array without mutating the original array.
+
+        // Append the new project to the existing collection.
+        // This updates the interface without another GET request.
+        setProjects((previousProjects) => [
+            ...previousProjects,
+            newProject
+        ]);
+
+        // Return the newly created database document.
+        return newProject;
+    };
+
+    // Error handling is delegated to the form component.
+    // This separates project retrieval errors from submission errors
+    // and allows the form to manage its own loading and error states.
+
+    // Return state values and a function reference.
+    // Returning createProject without parentheses makes the function
+    // available to other components without executing it immediately.
+    // The consuming component can invoke it when the user submits a form.
     return {
         projects,
         loading,
-        error
+        error,
+        createProject
     };
 }
