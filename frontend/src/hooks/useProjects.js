@@ -111,6 +111,63 @@ export function useProjects() {
         return newProject;
     };
 
+    // Update an existing project belonging to the athenticated user
+    const updateProject = async (projectId, name, description) => {
+
+        //Prepare the updated project data
+        const projectData = {
+            name,
+            description
+        };
+
+        //Create the endpoint using the project's unique ID
+        const endpoint = `/api/projects/${projectId}`;
+
+        // Send an authenticated PUT request to update the database
+        const updatedProject = await apiRequest(
+            endpoint,
+            'PUT',
+            projectData,
+            token
+        );
+
+        // ENGINEERING DECISION:
+        // Use map() to replace a specific project without mutating
+        // the original state array or changing unrelated projects.
+        //
+        // Use an explicit conditional and named variables instead
+        // of a nested ternary for readability and maintainability.
+        //
+        // Use the updated document returned by the backend rather
+        // than manually reconstructing the project on the frontend.
+        // This keeps local state consistent with the server response
+        // without requiring an additional GET request.
+        setProjects((previousProjects) => {
+
+            // map() creates a new array without mutating the original
+            const updatedProjects = previousProjects.map((project) => {
+
+                // Identify the project that needs to be replaced
+                const isMatchingProject = (project._id === projectId);
+
+                //Replace only a matching project with the updated version.
+                // If the IDs match, return the updated object from the backend. 
+                // Otherwise, return the existing object unchanged.
+                if (isMatchingProject) {
+                    return updatedProject;
+                }
+                
+                // Preserve all other existing projects
+                return project;
+            });
+
+            // Supply the new array to React as the updated state
+            return updatedProjects;
+        });
+
+        return updatedProject;
+    };
+
     // Error handling is delegated to the form component.
     // This separates project retrieval errors from submission errors
     // and allows the form to manage its own loading and error states.
@@ -123,6 +180,7 @@ export function useProjects() {
         projects,
         loading,
         error,
-        createProject
+        createProject,
+        updateProject
     };
 }
