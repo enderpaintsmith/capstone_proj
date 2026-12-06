@@ -1,0 +1,61 @@
+import { useAuth } from '../context/AuthContext';
+import { useProjects } from '../hooks/useProjects';
+
+export default function Dashboard() {
+
+    // Retrieve shared authentication state
+    const { user } = useAuth();
+
+    // Retrieve independent project mgmt state
+    const { projects, loading, error } = useProjects();
+
+    // Determine whether project retrieval completed successfully.
+    const retrievalComplete = (!loading && !error);
+
+    // Determine whether the user has any projects.
+    const hasProjects = (projects.length > 0);
+
+    // Determine which project content should be displayed.
+    const showEmptyState = (retrievalComplete && !hasProjects);
+    const showProjects = (retrievalComplete && hasProjects);
+
+    return (
+        <section className="dashboard-page">
+
+            <h1>Workspace</h1>
+
+            <p>Welcome, {user.username}.</p>
+
+            <h2>Your Projects</h2>
+            {/* Display feedback while retrieving projects */}
+            {loading && <p>Loading projects...</p>}
+
+            {/* Display any error returned by the custom hook */}
+            {error && (
+                <p className="error-message" role="alert">
+                    {error}
+                </p>
+            )}
+            {/* Display feedback when the user has no projects */}
+            {showEmptyState && (
+                <p>You haven't created any projects yet.</p>
+            )}
+            {/* Render the user's existing projects */}
+            {showProjects && (
+                <div className="projects-list">
+
+                    {projects.map((project) => (
+                        <article key={project._id} className="project-card">
+
+                            <h3>{project.name}</h3>
+
+                            <p>{project.description}</p>
+
+                        </article>
+
+                    ))}
+                </div>
+            )}
+        </section>
+    );
+}
