@@ -1,5 +1,6 @@
 import { useAuth } from '../context/AuthContext';
 import { useProjects } from '../hooks/useProjects';
+import ProjectCard from '../components/ProjectCard';
 
 export default function Dashboard() {
 
@@ -27,6 +28,7 @@ export default function Dashboard() {
             <p>Welcome, {user.username}.</p>
 
             <h2>Your Projects</h2>
+
             {/* Display feedback while retrieving projects */}
             {loading && <p>Loading projects...</p>}
 
@@ -36,26 +38,23 @@ export default function Dashboard() {
                     {error}
                 </p>
             )}
+
             {/* Display feedback when the user has no projects */}
             {showEmptyState && (
                 <p>You haven't created any projects yet.</p>
             )}
+
             {/* Render the user's existing projects */}
             {showProjects && (
                 <div className="projects-list">
 
                     {projects.map((project) => (
-                        <article key={project._id} className="project-card">
-
-                            <h3>{project.name}</h3>
-
-                            <p>{project.description}</p>
-
-                        </article>
-
+                        <ProjectCard key={project._id} project={project} />
                     ))}
+
                 </div>
             )}
+
         </section>
     );
 }
