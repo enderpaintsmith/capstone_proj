@@ -300,7 +300,7 @@ Existing functionality was adapted to support E-Zine's creative project manageme
 - JSON.stringify: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify
 - Vite Environment Variables: https://vite.dev/guide/env-and-mode
 - CORS: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS
-
+- 
 ### Authentication and Security
 
 - JWT: https://jwt.io/introduction
@@ -346,6 +346,87 @@ https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/ret
 
 https://react.dev/reference/react-dom/components/input
 
+
+https://react.dev/learn/reusing-logic-with-custom-hooks
+
+https://react.dev/learn/sharing-state-between-components
+
+https://react.dev/learn/javascript-in-jsx-with-curly-braces
+
+https://react.dev/reference/react-dom/components/input
+
+https://react.dev/reference/react-dom/components/textarea
+
+https://react.dev/learn/updating-arrays-in-state
+
+https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map
+
+https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals
+
+https://react.dev/reference/react/useId
+
+https://react.dev/learn/preserving-and-resetting-state
+
+https://developer.mozilla.org/en-US/docs/Web/API/Window/confirm
+
+### JWT Expiration and Session Management
+
+https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage
+https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401
+
+### Project Deletion and Confirmation
+
+https://developer.mozilla.org/en-US/docs/Web/API/Window/confirm
+https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter
+https://react.dev/learn/updating-arrays-in-state
+https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods/DELETE
+
+### Pending State and User Feedback
+
+https://react.dev/reference/react/useState
+
+https://react.dev/learn/responding-to-events
+
+https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/disabled
+
+https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/try...catch
+
+https://reactrouter.com/api/hooks/useParams
+
+https://reactrouter.com/api/components/Link
+
+https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import
+
+https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals
+
+https://developer.mozilla.org/en-US/docs/Glossary/Falsy
+
+https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String
+
+https://react.dev/reference/react/useEffect
+
+https://react.dev/learn/synchronizing-with-effects
+
+https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures
+
+https://react.dev/reference/react-dom/components/select
+
+### SVG & Visual Design
+
+- MDN Web Docs — SVG Paths
+  https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch/Paths
+
+- MDN Web Docs — SVG Path Element
+  https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/path
+
+- MDN Web Docs — Fill Rule
+  https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/fill-rule
+
+- SVG Path Visualizer
+  https://www.svgrepo.com/tool/svg-path-visualizer/
+
+- W3C — Scalable Vector Graphics
+  https://www.w3.org/TR/SVG/
 ## Author
 
 Daniel Birnbaum

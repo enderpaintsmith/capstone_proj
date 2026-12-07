@@ -1,13 +1,18 @@
+
 /* Global design variables and typography */
 :root {
-    --background: #ede9df;
-    --surface: #f7f4ec;
-    --text: #222222;
-    --muted: #55594b;
-    --accent: #9c382b;
-    --border: #222222;
+    --background: #e8e3d4;
+    --surface: #f7f2e7;
+    --text: #24231f;
+    --muted: #686458;
+    --accent: #a4382c;
+    --border: #24231f;
 
-    --font-body: Georgia, 'Times New Roman', serif;
+    /* Secondary colors for editorial and promotional content */
+    --gold: #e4c46e;
+    --green: #526b5c;
+
+    --font-body: Arial, Helvetica, sans-serif;
     --font-heading: 'Arial Black', Arial, sans-serif;
     --font-mono: 'Courier New', monospace;
 
