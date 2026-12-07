@@ -168,6 +168,26 @@ export function useProjects() {
         return updatedProject;
     };
 
+    // Delete a project using its unique DB identifier.
+    const deleteProject = async (projectId) => {
+
+        const endpoint = `/api/projects/${projectId}`;
+
+        // Send an authenticated DELETE request.
+        await apiRequest(endpoint, 'DELETE', null, token);
+
+        // ENGINEERING DECISION:
+        // Use filter() to remove the deleted project from local state
+        // without mutating the original array or requiring another GET.
+        setProjects((previousProjects) => {
+            const remainingProjects = previousProjects.filter((project) => {
+                return project._id !== projectId;
+            });
+
+            return remainingProjects;
+        });
+    };
+
     // Error handling is delegated to the form component.
     // This separates project retrieval errors from submission errors
     // and allows the form to manage its own loading and error states.
@@ -181,6 +201,7 @@ export function useProjects() {
         loading,
         error,
         createProject,
-        updateProject
+        updateProject,
+        deleteProject
     };
 }
