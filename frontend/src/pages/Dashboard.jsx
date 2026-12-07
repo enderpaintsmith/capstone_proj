@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useProjects } from '../hooks/useProjects';
 import ProjectCard from '../components/ProjectCard';
@@ -9,7 +10,18 @@ export default function Dashboard() {
     const { user } = useAuth();
 
     // Retrieve independent project MGMT state
-    const { projects, loading, error, createProject } = useProjects();
+    const { projects, loading, error, createProject, updateProject } = useProjects();
+
+    //Track which project is currently selected for editing
+    // null means no project is being edited
+    const [editingProjectId, setEditingProjectId] = useState(null);
+
+    // .find() method returns the first array element that satisfies a condition
+    // or undefined if no match exists.
+    const editingProject = projects.find((project) => {
+        return project._id === editingProjectId;
+    });
+
 
     // Determine whether project retrieval completed successfully.
     const retrievalComplete = (!loading && !error);
@@ -20,6 +32,19 @@ export default function Dashboard() {
     // Determine which project content should be displayed.
     const showEmptyState = (retrievalComplete && !hasProjects);
     const showProjects = (retrievalComplete && hasProjects);
+
+    //If updateProject throws an error, execution stops before setEditingProjectId(null)
+    // ProjectForm catches the error and the editing form remains open.
+    // This is so users don't lose their changes when a request fails.
+    // Submit changes to the selected project through useProjects
+    const handleEditProject = async (name, description) => {
+        await updateProject(editingProjectId, name, description);
+
+
+        // Exit editing mode after a successful update
+        setEditingProjectId(null);
+    };
+
 
     return (
         <section className="dashboard-page">
@@ -39,7 +64,7 @@ export default function Dashboard() {
                     {error}
                 </p>
             )}
-                {/* ENGINEERING DECISION:
+            {/* ENGINEERING DECISION:
                 Reuse the derived retrievalComplete boolean instead
                 of introducing unnecessary state.
 
@@ -53,7 +78,27 @@ export default function Dashboard() {
             {retrievalComplete && (
                 <ProjectForm onSubmit={createProject} />
             )}
-
+            {/* Render the reusable form with selected project's values */}
+            {/* key={editingProject._id} ensures React initializes a fresh 
+            form instance when the selected project changes. 
+            Keeps previous project's input values from carrying over. */}
+            {editingProject && (
+                <div className="edit-project">
+                    <ProjectForm
+                        key={editingProject._id}
+                        initialName={editingProject.name}
+                        initialDescription={editingProject.description}
+                        isEditing={true}
+                        onSubmit={handleEditProject}
+                    />
+                    <button
+                        type="button"
+                        onClick={() => setEditingProjectId(null)}
+                    >
+                        Cancel
+                    </button>
+                </div>
+            )}
             {/* Display feedback when the user has no projects */}
             {showEmptyState && (
                 <p>You haven't created any projects yet.</p>
@@ -63,8 +108,15 @@ export default function Dashboard() {
             {showProjects && (
                 <div className="projects-list">
 
-                    {projects.map((project) => (
-                        <ProjectCard key={project._id} project={project} />
+                    {/* CALLBACK PROP:
+                     Pass a function from Dashboard to ProjectCard,
+                     allowing the child component to trigger a state
+                     update in its parent when the user clicks Edit. */}                    {projects.map((project) => (
+                        <ProjectCard
+                            key={project._id}
+                            project={project}
+                            onEdit={() => setEditingProjectId(project._id)}
+                        />
                     ))}
 
                 </div>
