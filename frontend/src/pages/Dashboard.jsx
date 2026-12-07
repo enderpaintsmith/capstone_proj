@@ -10,11 +10,15 @@ export default function Dashboard() {
     const { user } = useAuth();
 
     // Retrieve independent project MGMT state
-    const { projects, loading, error, createProject, updateProject } = useProjects();
+    const { projects, loading, error, createProject, updateProject, deleteProject } = useProjects();
 
     //Track which project is currently selected for editing
     // null means no project is being edited
     const [editingProjectId, setEditingProjectId] = useState(null);
+
+    // Track deletion progress and errors independently.
+    const [deletingProjectId, setDeletingProjectId] = useState(null);
+    const [deleteError, setDeleteError] = useState('');
 
     // .find() method returns the first array element that satisfies a condition
     // or undefined if no match exists.
@@ -45,6 +49,34 @@ export default function Dashboard() {
         setEditingProjectId(null);
     };
 
+    // Handle project deletion and provide independent error feedback
+    const handleDeleteProject = async (projectId) => {
+
+        // Confirm the destructive action before sending a request
+        const confirmed = window.confirm(
+            'Delete this project and all associated tasks?'
+        );
+
+        if (!confirmed) {
+            return;
+        }
+
+        setDeleteError('');
+        setDeletingProjectId(projectId);
+
+        try {
+            await deleteProject(projectId);
+
+            //Close the editing form if its project was deleted
+            setEditingProjectId((currentId) => {
+                return currentId === projectId ? null : currentId;
+            });
+        } catch (deltionError) {
+            setDeleteError(deletionError.message);
+        } finally {
+            setDeletingProjectId(null);
+        }
+    };
 
     return (
         <section className="dashboard-page">
@@ -116,6 +148,9 @@ export default function Dashboard() {
                             key={project._id}
                             project={project}
                             onEdit={() => setEditingProjectId(project._id)}
+                            onDelete={() => handleDeleteProject(project._id)}
+                            isDeleting={deletingProjectId === project._id}
+                            deltionPending={deletingProjectId !== null}
                         />
                     ))}
 
