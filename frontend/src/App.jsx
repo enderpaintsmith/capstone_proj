@@ -3,6 +3,7 @@ import Navbar from './components/Navbar';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
+import ProjectDetails from './pages/ProjectDetails';
 import ProtectedRoute from './components/ProtectedRoute';
 import './App.css';
 
@@ -29,6 +30,16 @@ function App() {
               </ProtectedRoute>
             }
           />
+          {/* Protected dynamic ROUTE for user projects */}
+          <Route
+            path="/dashboard/projects/:projectId"
+            element={
+              <ProtectedRoute>
+                <ProjectDetails />
+              </ProtectedRoute>
+            }
+          />
+
           <Route path="*" element={<h1>Page Not Found</h1>} />
         </Routes>
       </main>
