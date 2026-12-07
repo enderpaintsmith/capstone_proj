@@ -1,17 +1,50 @@
-import { useState } from 'react';
+import { useState, useId } from 'react';
 
-export default function ProjectForm({ onSubmit }) {
+export default function ProjectForm({
+    onSubmit,
+    initialName = '',
+    initialDescription = '',
+    isEditing = false
+}) {
 
-    // Store the controlled form input values
-    const [name, setName] = useState('');
-    const [description, setDescription] = useState('');
+    // STATE INITIALIZATION FROM PROPS:
+    // initialName and initialDescription are configurable props
+    // received from the parent component through destructuring.
+    //
+    // If no values are supplied, the default empty strings
+    // initialize the form for project creation.
+    //
+    // If existing project values are supplied, useState initializes
+    // the controlled inputs with those values for project editing.
+    //
+    // IMPORTANT:
+    // useState uses these initial values when the component mounts.
+    // Subsequent changes to the props do not automatically update
+    // the component's existing local state.
+    const [name, setName] = useState(initialName);
+    const [description, setDescription] = useState(initialDescription);
+
+    // ENGINEERING DECISION:
+    // Generate unique HTML IDs for each ProjectForm 
+    // This prevents duplicate IDs when creating & editing forms
+    // are rendered at the same time, & preserves label accessibility
+    const formId = useId();
+
+    // Grab individual input identifiers from the unique form ID
+    const nameId = `${formId}-name`;
+    const descriptionId = `${formId}-description`;
 
     // Track submission progress and error feedback independently
     // From the project retrieval state in useProjects
+    // STRING INTERPOLATION: insert the formId into a template literal
+    // and append a distinct suffix to generate unique input IDs
     const [submitting, setSubmitting] = useState(false);
     const [error, setError] = useState('');
 
-    //Handle tproject form submission
+    // SHARED FORM SUBMISSION HANDLER:
+    // Handles validation, asynchronous submission,
+    // conditional form resetting and error feedback
+    // for both project creation and editing workflows.
     const handleSubmit = async (event) => {
 
         // Prevent the broswer's default form submission
@@ -41,9 +74,17 @@ export default function ProjectForm({ onSubmit }) {
             // Await completion before clearing the form
             await onSubmit(trimmedName, trimmedDescription);
 
+            // ENGINEERING DECISION:
+            // Share one submission handler across both workflows.
+            // Use the isEditing prop to conditionally control
+            // whether the form resets after successful submission.
+
             // Reset the controlled inputs after succesful creation
-            setName('');
-            setDescription('');
+            // Preserve input values when editing an existing project
+            if (!isEditing) {
+                setName('');
+                setDescription('');
+            }
 
         } catch (submissionError) {
 
@@ -59,14 +100,15 @@ export default function ProjectForm({ onSubmit }) {
     return (
         <form className="project-form" onSubmit={handleSubmit}>
 
-            <h3>Create Project</h3>
+            <h3>{isEditing ? 'Edit Project' : 'Create Project'}</h3>
             {/* JSX uses quotation marks for literal string values.
             Curly braces evaluate JavaScript expressions, including
             state variables, numbers, booleans and function references. */}
             {/* Controlled PROJECT NAME input */}
-            <label htmlFor="project-name">Project Name</label>
+            {/* Provides DYNAMIC STRING VALUE implemented w. nameId */}
+            <label htmlFor={nameId}>Project Name</label>
             <input
-                id="project-name"
+                id={nameId}
                 type="text"
                 value={name}
                 onChange={(event) => setName(event.target.value)}
@@ -74,9 +116,9 @@ export default function ProjectForm({ onSubmit }) {
             />
             {/* textarea is a multiline text input. In React we control 
             it using the same value and onChange pattern as a regular input */}
-             <label htmlFor="project-description">Description</label>
+            <label htmlFor={descriptionId}>Description</label>
             <textarea
-                id="project-description"
+                id={descriptionId}
                 value={description}
                 onChange={(event) => setDescription(event.target.value)}
                 rows={4}
@@ -94,7 +136,13 @@ export default function ProjectForm({ onSubmit }) {
                 className="primary-button"
                 disabled={submitting}
             >
-                {submitting ? 'Creating project...' : 'Create Project'}
+                {/* outer ternary evaluates submission progress. 
+                The inner evaluate which workflow we're performing. */}
+                {submitting
+                    ? (isEditing ? 'Saving changes...' : 'Create Project...')
+                    : (isEditing ? 'Save Changes' : 'Create Project')
+                }
+
             </button>
 
         </form>
