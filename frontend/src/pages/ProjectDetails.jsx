@@ -1,9 +1,10 @@
 import { useParams, Link } from 'react-router-dom';
 import { useProject } from '../hooks/useProject';
+import TaskManager from '../components/TaskManager';
 
 export default function ProjectDetails() {
 
-    // Retrieve projectId by creating a dynamic URL
+    // Retrieve projectId from the dynamic URL
     // Get the identifier
     const { projectId } = useParams();
 
@@ -31,6 +32,23 @@ export default function ProjectDetails() {
                 <div className="project-information">
                     <h1>{project.name}</h1>
                     <p>{project.description}</p>
+
+                    {/* ENGINEERING DECISION:
+                    Separate task management from project retrieval.
+
+                    Pass the project's unique MongoDB identifier
+                    through props so TaskManager knows which
+                    tasks to retrieve.
+
+                    Use the project ID as a React key so the
+                    component remounts and initializes fresh
+                    state when switching between projects. */}
+
+                    <TaskManager
+                        key={project._id}
+                        projectId={project._id}
+                    />
+
                 </div>
             )}
         </section>
