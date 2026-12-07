@@ -77,10 +77,69 @@ export function useTasks(projectId) {
         return newTask;
     };
 
+    // Update an existing task associated with the project
+    const updateTask = async (taskId, taskData) => {
+
+        // Access the individual task using its unique identifier
+        const endpoint = `/api/tasks/${taskId}`;
+
+        const updatedTask = await apiRequest(endpoint, 'PUT', taskData, token);
+
+        // IMMUTABLE STATE UPDATE:
+        // Iterate through the existing task collection.
+        // Replace the matching task with the updated document
+        // returned by the backend.
+        // Preserve all unrelated tasks.
+
+        setTasks((previousTasks) => {
+
+            const updatedTasks = previousTasks.map((task) => {
+
+                const isMatchingTask = (task._id === taskId);
+
+                if (isMatchingTask) {
+                    return updatedTask;
+                }
+
+                return task;
+            });
+
+            return updatedTasks;
+        });
+
+        return updatedTask;
+    };
+
+    // Delete an existing task associated with the project
+    const deleteTask = async (taskId) => {
+
+        const endpoint = `/api/tasks/${taskId}`;
+
+        // Wait for successful deletion on the backend
+        // before updating the frontend state
+        await apiRequest(endpoint, 'DELETE', null, token);
+
+        // IMMUTABLE STATE UPDATE:
+        // Filter out the task whose identifier matches taskId.
+        // Preserve all remaining tasks without mutating
+        // the original array.
+
+        setTasks((previousTasks) => {
+
+            const remainingTasks = previousTasks.filter((task) => {
+                return task._id !== taskId;
+            });
+
+            return remainingTasks;
+        });
+    };
+
     return {
         tasks,
         loading,
         error,
-        createTask
+        createTask,
+        updateTask,
+        deleteTask
     };
 }
