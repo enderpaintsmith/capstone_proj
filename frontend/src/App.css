@@ -1,4 +1,3 @@
-
 /* Shared navigation header */
 .site-header {
     display: flex;
@@ -16,6 +15,10 @@
 }
 
 /* Position publication information on opposite sides */
+
+/* justify-content distributes items along the main axis.
+   space-between distributes remaining space between items.
+   align-items: center aligns items along the cross axis. */
 .masthead-meta {
     display: flex;
     justify-content: space-between;
@@ -44,6 +47,9 @@
 }
 
 /* Scale the vector artwork with its parent container */
+/* Scale the SVG to the available container width.
+   height: auto maintains its intrinsic proportions.
+   max-height limits the overall height of the masthead. */
 .masthead-logo {
     display: block;
     width: 100%;
@@ -62,6 +68,8 @@
 }
 
 /* Navigation links */
+/* flex-wrap allows navigation items to move onto
+   another row when horizontal space is limited. */
 .navigation {
     display: flex;
     justify-content: space-between;
@@ -110,39 +118,6 @@ main {
     padding: 24px 0 40px;
 }
 
-/* ========================================
-   HOME PAGE
-   ======================================== */
-
-.home-page {
-    max-width: 850px;
-    padding: 60px 0 80px;
-}
-
-.home-page h1 {
-    font-size: clamp(3rem, 10vw, 8rem);
-    text-transform: uppercase;
-    letter-spacing: -0.06em;
-    margin-bottom: 16px;
-}
-
-.home-page h2 {
-    max-width: 700px;
-}
-
-.home-page p {
-    max-width: 650px;
-}
-
-.eyebrow {
-    font-family: var(--font-mono);
-    font-size: 0.85rem;
-    font-weight: bold;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    color: var(--accent);
-}
-
 /* Shared button styling for both
    Link components and HTML buttons */
 .primary-button {
@@ -155,6 +130,8 @@ main {
     font-size: 0.9rem;
     font-weight: bold;
     text-transform: uppercase;
+    /* Animate changes to background and text color
+    over a duration of 0.2 seconds. */
     transition: background-color 0.2s, color 0.2s;
 }
 
@@ -166,131 +143,17 @@ main {
 }
 
 /* ========================================
-   BLOG LISTING
-   ======================================== */
-
-.blog-page > p {
-    max-width: 750px;
-    color: var(--muted);
-}
-
-/* CSS Grid creates a responsive card layout.
-
-   repeat() generates repeating column definitions.
-
-   auto-fit adjusts the number of columns according
-   to the available space.
-
-   minmax() defines the minimum and maximum size
-   of each grid column.
-
-   1fr represents one fraction of the available
-   grid space. */
-.post-grid {
-    display: grid;
-    grid-template-columns: repeat(
-        auto-fit, minmax(min(100%, 280px), 1fr)
-    );
-    gap: 24px;
-    margin-top: 40px;
-}
-
-.post-card {
-    display: flex;
-    flex-direction: column;
-    background: var(--surface);
-    border: 2px solid var(--border);
-    padding: 28px;
-    transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.post-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 5px 5px 0 var(--border);
-}
-
-.post-card h2 {
-    font-size: 1.4rem;
-    text-transform: uppercase;
-}
-
-.post-card p {
-    font-size: 1rem;
-    color: var(--muted);
-}
-
-/* Push the article link to the bottom of the card
-   so links remain aligned across different cards. */
-.post-card a {
-    margin-top: auto;
-    padding-top: 16px;
-    border-top: 1px solid var(--border);
-    font-family: var(--font-mono);
-    font-size: 0.85rem;
-    font-weight: bold;
-    text-transform: uppercase;
-}
-
-/* ========================================
-   INDIVIDUAL BLOG ARTICLE
-   ======================================== */
-
-.blog-post {
-    max-width: 800px;
-    margin: 0 auto;
-}
-
-.blog-post > a {
-    display: inline-block;
-    margin-bottom: 32px;
-    font-family: var(--font-mono);
-    font-size: 0.85rem;
-    text-transform: uppercase;
-}
-
-.blog-post h1 {
-    padding-bottom: 24px;
-    border-bottom: 3px solid var(--border);
-}
-
-.blog-post p {
-    font-size: 1.25rem;
-    line-height: 1.9;
-}
-
-/* ========================================
-   LOGIN AND ADMINISTRATION
-   ======================================== */
-
-.login-page,
-.admin-page {
-    max-width: 750px;
-    margin: 0 auto;
-    padding: 40px;
-    background: var(--surface);
-    border: 2px solid var(--border);
-}
-
-.login-page h1,
-.admin-page h1 {
-    font-size: clamp(2rem, 5vw, 3.5rem);
-}
-
-.admin-page ul {
-    list-style: none;
-    padding: 0;
-}
-
-.admin-page li {
-    padding: 16px 0;
-    border-bottom: 1px solid var(--border);
-}
-
-/* ========================================
    RESPONSIVE DESIGN
    ======================================== */
 
+/* Flexbox organizes the header along a vertical axis.
+   With flex-direction: column, align-items controls
+   horizontal alignment. stretch fills the available width. */
 @media (max-width: 600px) {
+
+    /* Media queries conditionally apply CSS rules
+    according to viewport dimensions.
+    Override desktop styling on smaller screens. */
     .site-header {
         flex-direction: column;
         align-items: stretch;
@@ -316,25 +179,13 @@ main {
         padding: 24px 0;
     }
 
-    .home-page {
-        padding: 24px 0 40px;
-    }
-
-    .login-page,
-    .admin-page {
-        padding: 24px;
-    }
 }
 
 /* Respect the user's operating system preference
    for reduced motion and animation. */
 @media (prefers-reduced-motion: reduce) {
-    .post-card,
+
     .primary-button {
         transition: none;
-    }
-
-    .post-card:hover {
-        transform: none;
     }
 }

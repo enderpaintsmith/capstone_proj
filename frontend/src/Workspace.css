@@ -1,0 +1,319 @@
+
+/*
+    WORKSPACE STYLING PLAN
+
+    Extend the E-ZINE visual identity into the functional
+    areas of the application.
+
+    - Utilize existing global CSS variables.
+    - Establish consistent styling for authentication forms.
+    - Organize projects and tasks using responsive grids.
+    - Maintain consistent form controls and button styling.
+    - Provide visual feedback for errors and disabled controls.
+    - Accommodate desktop, tablet and mobile screen sizes.
+
+    ENGINEERING DECISION:
+    Separate workspace styling from editorial homepage styling
+    to maintain organization and separation of concerns.
+
+    Use relative units for spacing and typography.
+    rem is relative to the root element's font size.
+    Retain pixel values for borders and outlines.
+*/
+
+/* ========================================
+   AUTHENTICATION PAGES
+   ======================================== */
+
+/* Establish a consistent layout for login and register */
+.login-page,
+.register-page {
+    max-width: 46.875rem;
+
+    /* Center the container horizontally */
+    margin: 0 auto;
+
+    padding: 2.5rem;
+    background: var(--surface);
+    border: 2px solid var(--border);
+}
+
+.login-page h1,
+.register-page h1 {
+    /* Minimum, preferred and maximum font size */
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    text-transform: uppercase;
+}
+
+/* ========================================
+   SHARED FORM STYLING
+   ======================================== */
+
+/*Organize form elements vertically */
+.login-page form,
+.register-page form,
+.project-form,
+.task-form {
+    display: flex;
+    flex-direction: column;
+
+    /* Establish spacing between flex items */
+    gap: 1rem;
+}
+
+/* Descendant selector: target labels within main */
+main label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+/* Maintain consistent styling across form controls */
+main input,
+main textarea,
+main select {
+    /* Fill the available width of the parent container */
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--border);
+    background: var(--background);
+    color: var(--text);
+
+    /* Inherit typography from the parent element */
+    font: inherit;
+}
+
+/* Allow vertical resizing without changing the page width */
+main textarea {
+    resize: vertical;
+}
+
+/* Visible focus indicator for form controls */
+/* :focus-visible displays an outline when a focus
+   indicator is appropriate, such as keyboard navigation. */
+main input:focus-visible,
+main textarea:focus-visible,
+main select:focus-visible {
+    outline: 2px solid var(--accent);
+
+    /* Establish space between the border and outline */
+    outline-offset: 2px;
+}
+
+/* Disable controls during pending operations */
+/* Style buttons that already have the disabled attribute.
+   The actual disabled behavior is controlled by React. */
+main button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ========================================
+   PROJECT DASHBOARD
+   ======================================== */
+
+/* Organize workspace content vertically */
+.dashboard-page,
+.project-details-page {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.dashboard-page h1,
+.project-details-page h1 {
+    text-transform: uppercase;
+}
+
+/* Shared containers for project and task forms */
+.project-form,
+.task-form {
+    padding: 1.5rem;
+    background: var(--surface);
+    border: 2px solid var(--border);
+}
+
+.project-form h2,
+.task-form h3 {
+    margin: 0;
+}
+
+/* ========================================
+   PROJECT AND TASK CARDS
+   ======================================== */
+
+/*  Use CSS Grid to organize cards in columns of the same width */
+.projects-list,
+.task-list {
+    display: grid;
+
+    /* repeat() creates two equal-width columns.
+       minmax() defines the minimum and maximum column size.
+       1fr represents one fraction of available grid space.
+       A minimum of 0 allows columns to shrink as needed. */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 1.25rem;
+}
+
+.project-card,
+.task-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+
+    /* Allow long words to wrap instead of overflowing */
+    overflow-wrap: anywhere;
+}
+
+.project-card h3,
+.task-card h3 {
+    margin: 0;
+    text-transform: uppercase;
+}
+
+.project-card p,
+.task-card p {
+    margin: 0;
+    font-size: 1rem;
+
+    /* Unitless line height relative to the font size */
+    line-height: 1.6;
+}
+
+.project-card a {
+    font-weight: bold;
+}
+
+/* ========================================
+   PROJECT DETAILS AND TASK MANAGEMENT
+   ======================================== */
+
+.project-information {
+    padding: 1.5rem;
+    border-bottom: 2px solid var(--border);
+}
+
+.project-information p {
+    overflow-wrap: anywhere;
+}
+
+/* Separate task managment from Project Info */
+.task-manager {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Organize task action buttons horizontally */
+.task-actions {
+    display: flex;
+
+    /* Allow buttons to move onto another row
+       when horizontal space is limited */
+    flex-wrap: wrap;
+
+    gap: 0.75rem;
+
+    /* Absorb remaining vertical space to position
+       action buttons at the bottom of the card */
+    margin-top: auto;
+}
+
+/* ========================================
+   EDITING CONTROLS
+   ======================================== */
+
+/* Visually differentiate editing from creation */
+.edit-project,
+.task-editing {
+    padding: 1.25rem;
+    border: 2px solid var(--accent);
+}
+
+/* Secondary action buttons */
+.project-card button,
+.task-actions button,
+/* Direct Child */
+/* The > combinator targets immediate children only,
+   rather than all nested descendants. */
+.edit-project > button,
+.task-editing > button {
+    padding: 0.5rem 1rem;
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    font-weight: bold;
+}
+
+/* :not(:disabled) excludes disabled buttons
+   from interactive hover styling. */
+.project-card button:not(:disabled):hover,
+.task-actions button:not(:disabled):hover,
+.edit-project > button:not(:disabled):hover,
+.task-editing > button:not(:disabled):hover {
+    background: var(--text);
+    color: var(--background);
+}
+
+.edit-project > button,
+.task-editing > button {
+    margin-top: 1rem;
+}
+
+/* ========================================
+   ERROR FEEDBACK
+   ======================================== */
+
+/* Provide consistent visual feedback for errors */
+.error-message {
+    padding: 0.75rem 1rem;
+    color: var(--accent);
+    background: var(--surface);
+    border-left: 4px solid var(--accent);
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+/* Apply these rules at viewport widths of
+   approximately 700px or smaller. */
+@media (max-width: 43.75rem) {
+
+    /* Reduce card layouts to a single column */
+    .projects-list,
+    .task-list {
+        grid-template-columns: 1fr;
+    }
+
+    .login-page,
+    .register-page,
+    .project-form,
+    .task-form,
+    .project-card,
+    .task-card {
+        padding: 1.25rem;
+    }
+
+    .dashboard-page,
+    .project-details-page,
+    .task-manager {
+        gap: 1rem;
+    }
+
+    .edit-project,
+    .task-editing {
+        padding: 0.75rem;
+    }
+
+    /* Vertical padding with no horizontal padding */
+    .project-information {
+        padding: 1rem 0;
+    }
+}

@@ -7,6 +7,7 @@ import Dashboard from './pages/Dashboard';
 import ProjectDetails from './pages/ProjectDetails';
 import ProtectedRoute from './components/ProtectedRoute';
 import './App.css';
+import './Workspace.css';
 
 function App() {
   return (

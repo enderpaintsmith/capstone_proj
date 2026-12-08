@@ -1,5 +1,7 @@
-
 /* Global design variables and typography */
+/* :root targets the document's root element.
+   Define reusable CSS custom properties that can
+   be accessed throughout the application using var(). */
 :root {
     --background: #e8e3d4;
     --surface: #f7f2e7;
@@ -26,6 +28,10 @@
 
 /* Include padding and borders within an element's
    specified width and height. */
+/* The universal selector (*) targets all elements.
+   ::before and ::after target generated pseudo-elements.
+   border-box includes padding and borders within
+   the declared dimensions of an element. */
 *,
 *::before,
 *::after {
@@ -40,6 +46,9 @@ body {
 }
 
 /* Establish the main application container */
+/* # targets an element by its ID.
+   React mounts the application inside this container.
+   Automatic horizontal margins center the container. */
 #root {
     max-width: 1200px;
     min-height: 100vh;
@@ -92,6 +101,13 @@ button {
 }
 
 /* Visible keyboard navigation indicator */
+
+/* :focus-visible provides a visual focus indicator
+   by drawing an outline, a thick accent-ring, specifically
+   , such as during keyboard navigation.*/
+
+   /* outline-offset creates space between the outline
+   and the element without affecting its layout. */
 a:focus-visible,
 button:focus-visible {
     outline: 3px solid var(--accent);
