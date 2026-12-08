@@ -13,32 +13,28 @@ import './Home.css';
 // Declare static data outside the component function.
 // So the arrays do not need to be recreated on every render.
 
-// Editorial conent for the homepage
+// Editorial content for the HomePage
 // Array of objects containing related properties for each feature
 const features = [
     {
         title: 'Upcoming Shows',
         description: 'Flyers, local bands and independent venues.',
-        image: upcomingShows,
-        path: '/culture'
+        image: upcomingShows
     },
     {
         title: 'Artist Merch',
         description: 'Independent designs and handmade goods.',
-        image: artistMerch,
-        path: '/artists'
+        image: artistMerch
     },
     {
         title: 'New Releases',
         description: 'Records, tapes, and demos',
-        image: newReleases,
-        path: '/artists'
+        image: newReleases
     },
     {
         title: 'Print & Culture',
         description: 'Zines, artwork, and ideas.',
-        image: printCulture,
-        path: '/culture'
+        image: printCulture
     }
 ];
 
@@ -68,15 +64,24 @@ const professionals = [
 ];
 
 // Presentational component containing static editorial content.
+// Establish the public-facing identity of E-ZINE and introduce
+// visitors to the independent creative community.
 // No API requests, database retrieval or state management required.
 
 function Home() {
     return (
         <section className="editorial-home">
 
+            {/* ========================================
+                FEATURED ARTIST SECTION
+                ======================================== */}
+
+            {/* Showcase an independent artist through a simulated
+                promotional placement and encourage user registration. */}
+
             {/* Featured artist and simulated promo placement */}
             {/* STATIC: Hardcoded editorial content and imported image */}
-            <section className="featured-artist">
+            <section id="artists" className="featured-artist">
                 <div className="featured-copy">
                     <p className="feature-label">
                         * FEATURED / PROMOTIONAL DEMO
@@ -88,8 +93,8 @@ function Home() {
                     </p>
 
                     {/* Client-side navigation without a full page reload */}
-                    <Link to="/artists" className="feature-link">
-                        Discover the Band
+                    <Link to="/register" className="feature-link">
+                        Promote Your Work
                     </Link>
                 </div>
                 <img
@@ -98,12 +103,18 @@ function Home() {
                 />
             </section>
 
-            {/* Render editorial content from the features array */}
-            <section className="editorial-section">
+            {/* ========================================
+                EDITORIAL CONTENT SECTION
+                ======================================== */}
 
-                {/* {/* STATIC: Editorial content written directly into JSX
-                rather than retrieved from an array or database.
-                Image supplied through a static asset import. */}
+            {/* Showcase upcoming shows, artist merchandise,
+                new releases and independent print culture. */}
+
+            {/* Render editorial content from the features array */}
+            <section id="culture" className="editorial-section">
+
+                {/* STATIC: Editorial content written directly into JSX
+                rather than retrieved from an array or database. */}
                 <div className="section-heading">
                     <h2>Off the Press</h2>
                     <span>Support the DIY!</span>
@@ -115,9 +126,8 @@ function Home() {
                     Use the unique title as the React key. */}
                 <div className="editorial-grid">
                     {features.map((feature) => (
-                        <Link
+                        <article
                             key={feature.title}
-                            to={feature.path}
                             className="editorial-card"
                         >
                             {/* Defer loading images until needed */}
@@ -130,25 +140,31 @@ function Home() {
                                 <h3>{feature.title}</h3>
                                 <p>{feature.description}</p>
                             </div>
-                        </Link>
+                        </article>
                     ))}
                 </div>
             </section>
 
+            {/* ========================================
+                INDUSTRY PROFESSIONALS SECTION
+                ======================================== */}
+
+            {/* Highlight creative and technical professionals
+                who support independent artists and musicians. */}
+
             {/* Industry Professionals */}
-            <section className="editorial-section">
+            <section id="industry" className="editorial-section">
 
                 {/* STATIC: Section heading and description */}
                 <h2>The People Behind It All.</h2>
-                <p>Just Because it's Independent Doesn't Mean it Happens Alone.</p>
+                <p>Just Because it's Independent&mdash;Doesn't Mean it Happens Alone.</p>
 
                 {/* DATA-DRIVEN RENDERING:
                     Iterate over the static professionals array. */}
                 <div className="professional-grid">
                     {professionals.map((professional) => (
-                        <Link
+                        <article
                             key={professional.title}
-                            to="/industry"
                             className="professional-card"
                         >
                             {/* Decorative Unicode character.
@@ -164,10 +180,17 @@ function Home() {
                                 <h3>{professional.title}</h3>
                                 <p>{professional.description}</p>
                             </div>
-                        </Link>
+                        </article>
                     ))}
                 </div>
             </section>
+
+            {/* ========================================
+                COMMUNITY CALL TO ACTION
+                ======================================== */}
+
+            {/* Introduce the purpose of the E-ZINE community
+                and encourage visitors to create an account. */}
 
             {/* Community Call to Action */}
             {/* STATIC: Promotional text and registration link */}
@@ -175,7 +198,7 @@ function Home() {
                 <h2>
                     Do It Yourself.
                     <br />
-                    Not <em>By</em> Yourself.
+                    Not By Yourself.
                 </h2>
                 <p>
                     Promote your work. Find your people.
@@ -185,6 +208,12 @@ function Home() {
                     Join the E-Zine Community →
                 </Link>
             </section>
+
+            {/* ========================================
+                PUBLICATION FOOTER
+                ======================================== */}
+
+            {/* Display copyright information and publication branding. */}
 
             {/* STATIC: Publication and copyright information */}
             <footer className="editorial-footer">

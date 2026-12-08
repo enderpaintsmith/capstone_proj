@@ -69,9 +69,10 @@ export default function Navbar() {
 
             <nav className="navigation">
                 <NavLink to="/" end>Discover</NavLink>
-                <NavLink to="/artists">Artists</NavLink>
-                <NavLink to="/industry">Industry</NavLink>
-                <NavLink to="/culture">Culture</NavLink>
+                {/* Navigate directly to editorial sections on the homepage */}
+                <a href="/#artists">Artists</a>
+                <a href="/#industry">Industry</a>
+                <a href="/#culture">Culture</a>
 
                 {/* Render navigation based on authentication state */}
 

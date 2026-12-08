@@ -12,7 +12,7 @@
     - Establish hover states for interactive elements.
     - Implement media queries to accommodate smaller screen sizes.
 
-    
+
     Separate homepage-specific styling from App.css to maintain
     modularity, organization, and separation of concerns.
 */
@@ -191,14 +191,6 @@
     margin: 0;
 }
 
-/* Shared hover states for interactive cards */
-
-.editorial-card:hover,
-.professional-card:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-    text-decoration: none;
-}
 
 /* COMMUNITY CALL TO ACTION */
 

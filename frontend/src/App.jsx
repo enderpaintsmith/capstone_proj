@@ -17,9 +17,6 @@ function App() {
       <main>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/artists" element={<h1>Artists</h1>} />
-          <Route path="/industry" element={<h1>Industry</h1>} />
-          <Route path="/culture" element={<h1>Culture</h1>} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           {/* Only authenticated users can access the dashboard */}
