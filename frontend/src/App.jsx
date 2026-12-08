@@ -1,5 +1,6 @@
 import { Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
+import Home from './pages/Home';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
@@ -15,7 +16,7 @@ function App() {
       <Navbar />
       <main>
         <Routes>
-          <Route path="/" element={<h1>E-ZINE</h1>} />
+          <Route path="/" element={<Home />} />
           <Route path="/artists" element={<h1>Artists</h1>} />
           <Route path="/industry" element={<h1>Industry</h1>} />
           <Route path="/culture" element={<h1>Culture</h1>} />
