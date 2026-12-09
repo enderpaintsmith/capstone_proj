@@ -18,7 +18,11 @@ const PORT = process.env.PORT || 3002;
 
 // Define which frontend origin can access the API
 const corsOptions = {
-    origin: process.env.CLIENT_URL || 'http://localhost:5173'
+    origin: [
+        'http://localhost:5173',
+        'http://localhost:4173',
+        process.env.CLIENT_URL
+    ].filter(Boolean)
 };
 
 // Register CORS middleware before the API routes
