@@ -71,7 +71,7 @@ export default function Dashboard() {
             setEditingProjectId((currentId) => {
                 return currentId === projectId ? null : currentId;
             });
-        } catch (deltionError) {
+        } catch (deletionError) {
             setDeleteError(deletionError.message);
         } finally {
             setDeletingProjectId(null);
@@ -90,10 +90,17 @@ export default function Dashboard() {
             {/* Display feedback while retrieving projects */}
             {loading && <p>Loading projects...</p>}
 
-            {/* Display any error returned by the custom hook */}
+            {/* Display project retrieval errors */}
             {error && (
                 <p className="error-message" role="alert">
                     {error}
+                </p>
+            )}
+
+            {/* Display project deletion errors */}
+            {deleteError && (
+                <p className="error-message" role="alert">
+                    {deleteError}
                 </p>
             )}
             {/* ENGINEERING DECISION:
@@ -150,7 +157,7 @@ export default function Dashboard() {
                             onEdit={() => setEditingProjectId(project._id)}
                             onDelete={() => handleDeleteProject(project._id)}
                             isDeleting={deletingProjectId === project._id}
-                            deltionPending={deletingProjectId !== null}
+                            deletionPending={deletingProjectId !== null}
                         />
                     ))}
 
